@@ -69,7 +69,7 @@ jobs:
       - name: Validate resolved Compose mounts
         run: docker compose config --format json | python scripts/ci/check-compose-mounts.py
       - run: docker compose -f sensor/docker-compose.yml --env-file sensor/.env.example config --quiet
-      - run: ./scripts/ci/check-shell.sh
+      - run: bash ./scripts/ci/check-shell.sh
 
   docker-build:
     name: Docker Build
@@ -87,7 +87,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run Elasticsearch, Logstash, and backend smoke checks
-        run: ./scripts/ci/integration-smoke.sh
+        run: bash ./scripts/ci/integration-smoke.sh
       - name: Print service diagnostics
         if: failure()
         run: |
@@ -115,7 +115,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Trivy filesystem scan (dependencies, secrets, misconfig)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .

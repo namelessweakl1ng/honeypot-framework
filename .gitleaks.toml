@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow the intentionally fake credential used by the SSH control scenario"
+regexTarget = "line"
+regexes = ['''password: evaluation-nondefault-7f3b''']
